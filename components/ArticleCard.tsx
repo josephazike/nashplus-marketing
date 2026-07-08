@@ -1,7 +1,7 @@
 import Link      from 'next/link'
 import Image     from 'next/image'
 import type { PostMeta }       from '@/lib/blog-display'
-import { CATEGORY_LABELS, formatDate } from '@/lib/blog-display'
+import { CATEGORY_LABELS } from '@/lib/blog-display'
 import { getPostImage }        from '@/lib/images'
 
 interface ArticleCardProps {
@@ -41,7 +41,7 @@ export function ArticleCard({ post, index, sizes, priority = false }: ArticleCar
           <h3 className="article-card-title">{post.title}</h3>
           <p  className="article-card-excerpt">{excerpt}</p>
           <span className="article-card-meta">
-            {post.readingTime}&thinsp;min &middot;&thinsp;{formatDate(post.date)}
+            {post.readingTime}&thinsp;min
           </span>
         </div>
 

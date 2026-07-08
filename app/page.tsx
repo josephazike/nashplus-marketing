@@ -32,7 +32,7 @@ export default function Home() {
   const heroImage    = getHeroImage()
   const allPosts     = getAllPostMeta()
   const featuredPosts = allPosts.filter(p => p.featured).slice(0, 3)
-  const recentPosts   = featuredPosts.length >= 3 ? featuredPosts : allPosts.slice(0, 3)
+  const homeGuides    = featuredPosts.length >= 3 ? featuredPosts : allPosts.slice(0, 3)
 
   return (
     <main>
@@ -99,14 +99,14 @@ export default function Home() {
       <section className="featured-section">
         <div className="featured-header">
           <p className="featured-eyebrow">Start here</p>
-          <h2 className="featured-title">Recent guides</h2>
+          <h2 className="featured-title">Essential guides</h2>
           <Link href="/blog" className="featured-see-all">
             All 62 guides &rarr;
           </Link>
         </div>
 
         <div className="featured-grid">
-          {recentPosts.map((post, i) => (
+          {homeGuides.map((post, i) => (
             <ArticleCard
               key={post.slug}
               post={post}

@@ -3,7 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 
 // ── Re-export client-safe types and display utilities ─────────────────────────
-// Types, labels, and formatDate live in blog-display.ts (no fs/path imports)
+// Types and labels live in blog-display.ts (no fs/path imports)
 // so they can be safely imported by client components.
 // Server-side consumers can import from either file; blog.ts re-exports all.
 export type {
@@ -15,7 +15,6 @@ export type {
 export {
   CATEGORY_LABELS,
   CLUSTER_LABELS,
-  formatDate,
 } from '@/lib/blog-display'
 
 import type { Category, Cluster, PostMeta } from '@/lib/blog-display'
@@ -93,8 +92,6 @@ function parseMeta(filename: string): PostMeta {
     title:         data.title       as string,
     description:   data.description as string,
     summary:       (data.summary    as string | undefined) ?? (data.description as string),
-    date:          data.date        as string,
-    last_reviewed: (data.last_reviewed as string | undefined) ?? (data.date as string),
     author:        (data.author     as string | undefined) ?? 'Nash+',
     category,
     cluster:       resolveCluster(data),
@@ -112,7 +109,7 @@ export function getAllPostMeta(): PostMeta[] {
     .filter(f => f.endsWith('.mdx'))
     .map(parseMeta)
     .filter(p => !p.draft)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .sort((a, b) => a.title.localeCompare(b.title))
 }
 
 // Returns the post including draft posts (accessible by direct URL for preview).

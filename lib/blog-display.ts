@@ -35,8 +35,6 @@ export interface PostMeta {
   title:         string
   description:   string
   summary:       string
-  date:          string
-  last_reviewed: string
   author:        string
   category:      Category
   cluster:       Cluster
@@ -72,10 +70,4 @@ export const CLUSTER_LABELS: Record<Cluster, string> = {
   'support':             'Support & Legal Aid',
   'tools':               'Tools & Apps',
   'glossary':            'Glossary',
-}
-
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-CA', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  })
 }
