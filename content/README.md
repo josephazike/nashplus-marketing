@@ -9,8 +9,6 @@ Every `.mdx` file in `content/blog/` must begin with a YAML frontmatter block. T
 | `title` | string | Yes | -- | Plain text. Used in page `<title>`, OG, JSON-LD. No HTML. |
 | `description` | string | Yes | -- | 1-2 sentences. Used in meta description, OG, JSON-LD, article lede. |
 | `summary` | string | No | `description` | Shorter card blurb for the blog index grid. |
-| `date` | YYYY-MM-DD | Yes | -- | Publication date. |
-| `last_reviewed` | YYYY-MM-DD | No | `date` | Date content was last verified for accuracy. Used in JSON-LD `dateModified`. |
 | `author` | string | No | `"Nash+"` | Byline text. Appears in article header. Use `"Nash+"` for all editorial content. |
 | `category` | enum | Yes | `law-explained` | See category enum below. |
 | `cluster` | enum | No | derived | Override the auto-derived cluster if needed. See cluster enum below. |
@@ -46,8 +44,6 @@ Every `.mdx` file in `content/blog/` must begin with a YAML frontmatter block. T
 title: "How to Complete Form 13 Section 3: Assets"
 description: "Section 3 of Form 13 requires you to list all assets you owned on the valuation date. This guide walks through each line with plain-language explanations."
 summary: "A line-by-line walkthrough for Section 3 of Form 13."
-date: 2026-06-01
-last_reviewed: 2026-06-01
 author: "Nash+"
 category: step-by-step
 jurisdiction: ontario

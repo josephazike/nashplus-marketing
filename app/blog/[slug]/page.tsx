@@ -4,7 +4,7 @@ import Link             from 'next/link'
 import { MDXRemote }    from 'next-mdx-remote/rsc'
 import remarkGfm        from 'remark-gfm'
 import rehypeSlug       from 'rehype-slug'
-import { getPost, getAllSlugs, formatDate, CATEGORY_LABELS } from '@/lib/blog'
+import { getPost, getAllSlugs, CATEGORY_LABELS } from '@/lib/blog'
 import type { Category } from '@/lib/blog'
 import { ContentCTA }   from '@/components/ContentCTA'
 import { SiteFooter }   from '@/components/SiteFooter'
@@ -61,7 +61,6 @@ export async function generateMetadata(
       url:           `https://nashplus.dev/blog/${post.slug}`,
       siteName:      'Nash+',
       type:          'article',
-      publishedTime: post.date,
     },
     twitter: {
       card:        'summary_large_image',
@@ -201,8 +200,6 @@ export default async function BlogPost(
         '@type':          'BlogPosting',
         headline:         post.title,
         description:      post.description,
-        datePublished:    post.date,
-        dateModified:     post.last_reviewed,
         inLanguage:       'en-CA',
         mainEntityOfPage: canonicalUrl,
         author: post.author === 'Nash+'
@@ -306,14 +303,6 @@ export default async function BlogPost(
               color:         'var(--ink-faint)',
             }}>
               {post.readingTime} min
-            </span>
-            <span style={{
-              fontFamily:    'var(--font-mono)',
-              fontSize:      'var(--text-meta)',
-              letterSpacing: '0.14em',
-              color:         'var(--ink-faint)',
-            }}>
-              {formatDate(post.date)}
             </span>
             {post.author !== 'Nash+' && (
               <span style={{
